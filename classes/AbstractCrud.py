@@ -1,4 +1,5 @@
 import json
+from abc import ABC
 
 class AbstractCrud:
     def detalhar(self):
@@ -20,9 +21,10 @@ class AbstractCrud:
             print(f'{i} - {p}')
 
     @classmethod
-    def consultar(cls):
+    def consultar(cls, item = None):
         try:
             with open(cls.arquivo) as file:
-                return json.load(file)
+                lista = json.load(file)
+            return lista[item] if isinstance(item, int) else lista
         except Exception:
             return []
